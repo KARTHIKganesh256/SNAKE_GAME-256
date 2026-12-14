@@ -333,3 +333,74 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(226,169,61,.
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Presentation polish: screen transitions, live lobby feedback, and accessible in-game settings. */
+.app-shell {
+  padding-bottom: max(25px, env(safe-area-inset-bottom));
+  padding-left: max(clamp(15px, 3.5vw, 40px), env(safe-area-inset-left));
+  padding-right: max(clamp(15px, 3.5vw, 40px), env(safe-area-inset-right));
+}
+.home-layout, .room-layout, .winner-layout, .game-layout {
+  animation: screen-enter .42s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes screen-enter {
+  from { opacity: 0; transform: translateY(10px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.card { backdrop-filter: blur(12px); }
+.hero-snake { animation: snake-bob 2.8s ease-in-out infinite; }
+@keyframes snake-bob {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-7px) rotate(-4deg); }
+}
+.player-row { animation: player-arrive .3s ease both; }
+.player-row:nth-child(2) { animation-delay: .04s; }
+.player-row:nth-child(3) { animation-delay: .08s; }
+.player-row:nth-child(4) { animation-delay: .12s; }
+@keyframes player-arrive {
+  from { opacity: 0; transform: translateY(5px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.scoreboard-player { transition: opacity .2s, transform .24s ease, box-shadow .24s ease; }
+.scoreboard-player:hover { transform: translateX(2px); box-shadow: 0 5px 14px rgba(32,74,45,.08); }
+.button:focus-visible, .room-code:focus-visible, .ready-button:focus-visible, .sound-toggle:focus-visible,
+.mobile-pad button:focus-visible, .scoreboard-footer button:focus-visible {
+  outline: 3px solid rgba(226,169,61,.9);
+  outline-offset: 3px;
+}
+.game-heading { position: relative; }
+.settings-toggle { min-height: 40px; padding: 0 12px; }
+.settings-toggle > span { font-size: 10px; }
+.settings-panel {
+  position: absolute;
+  z-index: 5;
+  top: 54px;
+  right: 0;
+  width: min(310px, calc(100vw - 32px));
+  padding: 16px;
+  border-color: rgba(255,255,255,.9);
+  background: rgba(255,250,240,.97);
+  box-shadow: 0 16px 42px rgba(27,65,41,.2);
+  animation: card-pop .2s ease both;
+}
+.settings-panel-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; color: var(--deep); font-size: 13px; }
+.settings-panel-heading button { width: 28px; height: 28px; border: 0; border-radius: 9px; background: #edf2e7; color: #527054; cursor: pointer; font-size: 19px; }
+.settings-row { display: flex; min-height: 42px; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(35,67,44,.08); color: #5b725c; font-size: 11px; font-weight: 700; }
+.settings-row select { min-width: 100px; padding: 7px 9px; border: 1px solid #dfe6d7; border-radius: 9px; background: #fffdf8; color: var(--ink); font: inherit; }
+.settings-row input[type="range"] { width: 120px; accent-color: #3e8050; }
+.settings-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: #3e8050; }
+.settings-mute { width: 100%; min-height: 34px; margin-top: 8px; border: 1px solid #dfe6d7; border-radius: 9px; background: #f3f6ec; color: #426d49; cursor: pointer; font: inherit; font-size: 10px; font-weight: 800; }
+@media (max-width: 560px) {
+  .app-shell {
+    padding-left: max(11px, env(safe-area-inset-left));
+    padding-right: max(11px, env(safe-area-inset-right));
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .settings-toggle { width: 37px; min-height: 36px; justify-content: center; padding: 0; font-size: 15px; }
+  .settings-toggle > span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-layout, .room-layout, .winner-layout, .game-layout, .hero-snake, .player-row, .settings-panel {
+    animation: none !important;
+  }
+}
